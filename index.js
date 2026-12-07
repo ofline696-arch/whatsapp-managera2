@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const axios = require('axios');
 
-const WP_SESSIONS = ['wp1','wp2','wp3','wp4','wp5'];
+const WP_SESSIONS = ['wp6','wp7','wp8','wp9','wp10'];
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const CHAT_ID = String(process.env.ADMIN_CHAT_ID || '');
 const SESSION_DIR = process.env.SESSION_DIR || '/root/whatsapp-controler/sessions';
@@ -125,7 +125,7 @@ function panel(){
   rows.push([{text:'📤 Update APK',callback_data:'update_apk'}]); rows.push([{text:'🔄 Refresh',callback_data:'refresh_panel'}]); return rows;
 }
 function wpControlPanel(wp){ return [[{text:`🔄 Start ${wp.toUpperCase()}`,callback_data:`start_${wp}`}],[{text:`🚪 Logout ${wp.toUpperCase()}`,callback_data:`logout_${wp}`}],[{text:`🗑️ Delete ${wp.toUpperCase()} Session`,callback_data:`delete_${wp}`}],[{text:'⬅️ Back to Admin Panel',callback_data:'back_panel'}]]; }
-async function sendPanel(chatId){ await axios.post(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{chat_id:chatId,text:'👑 WHATSAPP CONTROL PANEL\n\nWP1 se WP5 tak accounts ko neeche diye buttons se control karein:',reply_markup:{inline_keyboard:panel()}}).catch(e=>console.log('Panel error:',e.message)); }
+async function sendPanel(chatId){ await axios.post(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{chat_id:chatId,text:'👑 WHATSAPP CONTROL PANEL\n\nWP6 se WP10 tak accounts ko neeche diye buttons se control karein:',reply_markup:{inline_keyboard:panel()}}).catch(e=>console.log('Panel error:',e.message)); }
 function stats(){ return `📊 STATISTICS\n\n${WP_SESSIONS.map(w=>`📱 ${w.toUpperCase()}: ${Object.keys(users[w]).length} Users\n📡 ${connected[w]?'🟢 Connected':'🔴 Offline'}`).join('\n\n')}\n\n👥 TOTAL USERS: ${WP_SESSIONS.reduce((n,w)=>n+Object.keys(users[w]).length,0)}\n📦 APK SENT: ${totalApkSent}\n❌ APK FAILED: ${totalApkFailed}`; }
 async function wpAction(wp){ if(connected[wp]) return telegram(`🟢 ${wp.toUpperCase()} already connected`); await telegram(`🔄 Starting ${wp.toUpperCase()}...`); startBot(wp); }
 
